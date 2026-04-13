@@ -1,0 +1,153 @@
+/* --- CONFIGURACIÓN BASE Y FUENTES --- */
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- MODO CLARO (Por defecto) --- */
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+/* --- MODO OSCURO (Cuando la clase .dark está activa) --- */
+.dark body {
+    background-color: #0f172a; /* Fondo azul profundo */
+    color: #f1f5f9;            /* Texto general claro */
+}
+
+/* Forzar títulos y textos fuertes en modo oscuro */
+.dark h1, .dark h2, .dark h3, .dark .font-bold {
+    color: #ffffff !important;
+}
+
+/* Textos secundarios en modo oscuro */
+.dark p, .dark .text-slate-500, .dark .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+/* --- COMPONENTES (SIDEBAR) --- */
+aside {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #64748b;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.nav-item:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.dark .nav-item:hover {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+.nav-item.active {
+    background-color: #f0f9ff;
+    color: #0ea5e9;
+    box-shadow: inset 4px 0 0 #0ea5e9;
+    border-radius: 0 12px 12px 0;
+}
+
+.dark .nav-item.active {
+    background-color: rgba(14, 165, 233, 0.1);
+    color: #38bdf8;
+}
+
+/* --- TARJETAS (STAT CARDS) --- */
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 2rem;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+}
+
+.dark .stat-card {
+    background-color: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+}
+
+/* --- TABLAS --- */
+.dark table th {
+    color: #cbd5e1;
+    border-bottom-color: #334155;
+}
+
+.dark table td {
+    color: #e2e8f0;
+    border-bottom-color: #334155;
+}
+
+/* --- BADGES DE ESTADO --- */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-completed {
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+.dark .status-completed {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+}
+
+.status-pending {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.dark .status-pending {
+    background-color: rgba(37, 99, 235, 0.1);
+    color: #60a5fa;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* --- SCROLLBAR PERSONALIZADO --- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: #475569;
+}
